@@ -35,11 +35,7 @@ TREES/
 ├── 2-Binary-Tree-Medium/
 ├── 3-Binary-Tree-Views-and-Paths/
 ├── 4-Binary-Tree-Construction/
-├── 5-Morris-Traversal/
-│
-└── 6-Tree-Patterns/
-    ├── notes.md
-    └── pattern-cheatsheet.md
+└── 5-Morris-Traversal/
 ```
 
 ---
