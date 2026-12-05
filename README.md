@@ -6,24 +6,6 @@ The goal is not just to solve problems, but to understand **Tree Traversals, Rec
 
 ---
 
-## Roadmap
-
-```text
-1. Binary Tree Basics
-        ↓
-2. Binary Tree Medium Problems
-        ↓
-3. Binary Tree Views and Paths
-        ↓
-4. Binary Tree Construction
-        ↓
-5. Morris Traversal
-        ↓
-6. Tree Patterns
-```
-
----
-
 ## Repository Structure
 
 ```text
