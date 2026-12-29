@@ -1,10 +1,7 @@
-# TREES
 
-A structured collection of **Binary Tree** problems from the **Striver A2Z DSA Sheet + TUF YouTube playlist**, implemented in Python.
+# Binary Trees — DSA
 
-The goal is not just to solve problems, but to understand **Tree Traversals, Recursion, Binary Tree Properties, Views, Construction, and Tree Patterns**.
-
----
+Python implementations of Binary Tree problems from the **Striver A2Z DSA Sheet** and **Take U Forward (TUF)** playlist.
 
 ## Repository Structure
 
@@ -14,84 +11,54 @@ TREES/
 ├── README.md
 │
 ├── 1-Binary-Tree-Basics/
+│   └── notes.md
+│
 ├── 2-Binary-Tree-Medium/
+│   └── notes.md
+│
 ├── 3-Binary-Tree-Views-and-Paths/
+│   └── notes.md
+│
 ├── 4-Binary-Tree-Construction/
+│   └── notes.md
+│
 └── 5-Morris-Traversal/
+    └── notes.md
 ```
 
----
+Each section contains individual Python solutions and a `notes.md` file covering the relevant concepts, approaches, complexity analysis, and important observations.
 
-## Core Concepts
+## Topics Covered
 
-### 1. Binary Tree
+| Section                        | Topics                                                                                                                                 |
+| ------------------------------ | -------------------------------------------------------------------------------------------------------------------------------------- |
+| 1. Binary Tree Basics          | Preorder, Inorder, Postorder, Level Order Traversal                                                                                    |
+| 2. Binary Tree Medium          | Height, Balanced Tree, Diameter, Maximum Path Sum, Symmetry, Children Sum Property                                                     |
+| 3. Binary Tree Views and Paths | Zigzag, Boundary, Vertical, Top/Bottom/Left/Right Views, Root-to-Leaf Paths, LCA, Width, Distance K, Burning Tree, Flatten Binary Tree |
+| 4. Binary Tree Construction    | Unique Tree Requirements, Preorder + Inorder, Postorder + Inorder, Serialize and Deserialize                                           |
+| 5. Morris Traversal            | Morris Inorder and Morris Preorder                                                                                                     |
 
-A hierarchical data structure in which each node can have at most two children:
+## Section-wise Notes
 
-- Left Child
-- Right Child
+Detailed notes for each section, including approaches, visual examples, dry runs, code patterns, and complexity analysis.
 
-### 2. Tree Traversals
+| Section                                   | Notes                                                                                                                                             |
+| ----------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **01. Binary Tree Basics**          | [View Notes](1-Binary-Tree-Basics/notes.md) — Fundamental tree traversals, recursive implementations, and traversal patterns.                     |
+| **02. Binary Tree Medium**          | [View Notes](2-Binary-Tree-Medium/notes.md) — Tree height, balance, diameter, path sum, symmetry, and tree properties.                            |
+| **03. Binary Tree Views and Paths** | [View Notes](3-Binary-Tree-Views-and-Paths/notes.md) — Tree views, vertical and boundary traversal, path problems, LCA, and tree transformations. |
+| **04. Binary Tree Construction**    | [View Notes](4-Binary-Tree-Construction/notes.md) — Unique tree requirements, construction from traversals, and serialization/deserialization.    |
+| **05. Morris Traversal**            | [View Notes](5-Morris-Traversal/notes.md) — Threaded binary trees, Morris Inorder, Morris Preorder, and O(1) auxiliary space traversal.           |
 
-```text
-DFS:
-    Inorder
-    Preorder
-    Postorder
+## Implementation Details
 
-BFS:
-    Level Order
-```
+- **Language:** Python 3
+- Each problem is implemented in a separate `.py` file.
+- Solutions use standalone implementations with a `TreeNode` class.
+- Test cases and execution examples are included under `if __name__ == "__main__":`.
+- Section-wise notes are maintained in Markdown.
 
-### 3. Recursion
+## References
 
-Trees naturally support recursive problem-solving.
-
-```text
-Solve left subtree
-        ↓
-Solve right subtree
-        ↓
-Combine results
-```
-
-### 4. Binary Tree Properties
-
-- Height / Maximum Depth
-- Balanced Binary Tree
-- Diameter
-- Maximum Path Sum
-- Symmetry
-
-### 5. Tree Views and Paths
-
-- Top / Bottom View
-- Left / Right View
-- Vertical Traversal
-- Boundary Traversal
-- Root-to-Leaf Paths
-- Lowest Common Ancestor
-
-### 6. Tree Construction
-
-Reconstruct binary trees using traversal sequences.
-
-### 7. Morris Traversal
-
-Traverse a binary tree using O(1) auxiliary space.
-
----
-
-## Learning Goals
-
-- Understand recursive and iterative tree traversals.
-- Develop strong recursion and DFS intuition.
-- Master BFS using queues.
-- Understand tree height, diameter and path-based problems.
-- Recognize tree-view and coordinate-based patterns.
-- Learn binary tree construction.
-- Understand Morris traversal.
-
-
-
-
+- [Striver A2Z DSA Sheet](https://takeuforward.org/strivers-a2z-dsa-course/strivers-a2z-dsa-course-sheet-2/)
+- [Take U Forward — YouTube](https://www.youtube.com/@takeUforward)

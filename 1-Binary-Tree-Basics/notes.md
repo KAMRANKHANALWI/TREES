@@ -1,6 +1,7 @@
 # Binary Tree Notes
 
 ## Basics
+
 - Each node has at most 2 children: `left`, `right`
 - **Depth** = edges from root to node. **Height** = edges from node down to its deepest leaf
 - **Leaf** = no children. **Subtree** = node + everything below it
@@ -14,6 +15,7 @@ class TreeNode:
 ```
 
 **Types**
+
 - **Full**: every node has 0 or 2 children
 - **Complete**: all levels full except the last, which fills left to right (heaps use this)
 - **Perfect**: all leaves on the same level, so nodes = 2^(h+1) − 1
@@ -34,10 +36,10 @@ Why height matters: every tree algorithm's space cost is O(H). Balanced gives H 
    4   5 6   7
 ```
 
-| | Order | Output |
-|---|---|---|
-| Preorder | root, L, R | 1 2 4 5 3 6 7 |
-| Inorder | L, root, R | 4 2 5 1 6 3 7 |
+|           | Order      | Output        |
+| --------- | ---------- | ------------- |
+| Preorder  | root, L, R | 1 2 4 5 3 6 7 |
+| Inorder   | L, root, R | 4 2 5 1 6 3 7 |
 | Postorder | L, R, root | 4 5 2 6 7 3 1 |
 
 ```python
@@ -55,6 +57,7 @@ BST inorder gives sorted order.
 ### Iterative
 
 **Preorder**: stack, push **right first** so left pops first (LIFO)
+
 ```python
 stack = [root]
 while stack:
@@ -65,6 +68,7 @@ while stack:
 ```
 
 **Inorder**: go as far left as possible, then pop, process, go right
+
 ```python
 stack, cur = [], root
 while cur or stack:
@@ -77,6 +81,7 @@ while cur or stack:
 ```
 
 **Postorder (2 stacks)**: gives root → right → left, and reversing that gives left → right → root
+
 ```python
 s1, s2 = [root], []
 while s1:
@@ -89,6 +94,7 @@ while s2:
 ```
 
 ### All 3 in one pass
+
 Stack of `(node, state)`. State = how many times we've visited the node. The 1st visit is preorder, the 2nd is inorder, the 3rd is postorder.
 
 ```python
@@ -108,6 +114,7 @@ while stack:
 ```
 
 Quick trace on node 2 (children 4, 5):
+
 1. `(2,1)` pops → pre gets 2, push `(2,2)`, push `(4,1)`
 2. 4 finishes completely
 3. `(2,2)` pops → in gets 2, push `(2,3)`, push `(5,1)`
@@ -117,6 +124,7 @@ Quick trace on node 2 (children 4, 5):
 ---
 
 ## BFS (level order)
+
 Queue (FIFO). **Grab `len(queue)` before the inner loop.** Children added during the loop belong to the next level, so the snapshot keeps levels separate.
 
 ```python
@@ -140,18 +148,20 @@ def level_order(root):
 ---
 
 ## Complexity
+
 All traversals are **O(N) time**. Auxiliary space (output not counted):
 
-| | Space |
-|---|---|
-| Recursive DFS | O(H) (call stack) |
-| Iterative pre / in | O(H) |
-| Iterative post (2 stacks) | O(N) (stack2 holds every node) |
-| Level order | O(N) (the widest level can be ~N/2) |
-| All-in-one | O(H) |
+|                           | Space                               |
+| ------------------------- | ----------------------------------- |
+| Recursive DFS             | O(H) (call stack)                   |
+| Iterative pre / in        | O(H)                                |
+| Iterative post (2 stacks) | O(N) (stack2 holds every node)      |
+| Level order               | O(N) (the widest level can be ~N/2) |
+| All-in-one                | O(H)                                |
 
 > Note: all-in-one is O(H), not O(N). The stack only holds nodes on the current path, since right children are pushed only after the left subtree is fully done.
 
 ## Python quick ref
+
 - Stack: `append()` / `pop()`
 - Queue: `deque`, `append()` / `popleft()` (a list's `pop(0)` is O(N), so avoid it)
